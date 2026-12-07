@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "title": "Phase-Aware Combinatorial Spectral Consensus on Punctured Hypercubes and Cross-Polytope Parseval Fusion (v1.0.0)",
+    "upload_type": "software",
+    "publication_date": "2026-12-07",
+    "version": "1.0.0",
+    "access_right": "open",
+    "license": "mit",
+    "creators": [
+      {
+        "name": "McDonough, Darby Bailey",
+        "orcid": "0000-0003-4072-6191",
+        "affiliation": "Pip Projects, Inc."
+      }
+    ],
+    "keywords": [
+      "combinatorial spectral consensus",
+      "punctured hypercube",
+      "signed spectral balance",
+      "Perron-Frobenius coupling",
+      "cross-polytope Parseval fusion",
+      "IAAFT surrogate control",
+      "multi-contrast SANS",
+      "non-destructive testing"
+    ],
+    "description": "<p>Deterministic mathematical framework, five exact general-m theorems, camera-ready LaTeX manuscript, publication figures, and reproducible Python verification suite for phase-aware combinatorial spectral consensus on punctured hypercubes H_m and cross-polytope Parseval fusion.</p><p><strong>Core results:</strong> (1) Exact Perron-Frobenius null spectral radius rho(A_null) = m - 1 with positive eigenvector v_S = sqrt(|S|) on H_m for all m >= 2; (2) Exact general-m caterpillar sequential-tree noise penalty (1 + 2^(3-2m))/3 vs. 1/m uniform barycentric fusion; (3) Phase-aware chance-corrected consensus score widening Coherent-vs-2D-IAAFT separation from 18.22 to 85.39 points; (4) Signed Spectral Balance Decomposition (|W|, W_signed, W_+) separating balanced single-phase contrast inversion (Delta_frust = 0, 8/8 blind polarity recovery on NIST NCNR Ni/Fe/Ti and Al/Ti/Ni SANS contrasts) from rank->=2 multi-phase geometric conflict (Delta_frust = 0.0280); and (5) Cross-Polytope Per-Band Parseval Fusion delivering +65.5% to +86.5% blind Guinier power recovery (2.51x to 5.00x under matched filtering).</p>"
+  }
+}

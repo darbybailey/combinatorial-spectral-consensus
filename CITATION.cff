@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, theorems, or benchmark suite, please cite it as below."
+title: "Phase-Aware Combinatorial Spectral Consensus on Punctured Hypercubes and Cross-Polytope Parseval Fusion"
+version: "1.0.0"
+date-released: "2026-12-07"
+license: "MIT"
+authors:
+  - family-names: "McDonough"
+    given-names: "Darby Bailey"
+    orcid: "https://orcid.org/0000-0003-4072-6191"
+keywords:
+  - "spectral graph theory"
+  - "punctured hypercube"
+  - "signed graph balance"
+  - "Perron-Frobenius theorem"
+  - "cross-polytope Parseval fusion"
+  - "IAAFT surrogate testing"
+  - "multi-contrast SANS"

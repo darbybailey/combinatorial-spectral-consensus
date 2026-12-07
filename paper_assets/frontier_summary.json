@@ -1,0 +1,159 @@
+{
+  "algebraic_witness": {
+    "rank1_sans": {
+      "delta_frust": 0.0,
+      "delta_inv": 0.087513,
+      "sigma_hat": [
+        1,
+        1,
+        -1
+      ]
+    },
+    "rank1_exact_null_subset": {
+      "delta_frust": -0.0,
+      "delta_inv": 0.0,
+      "sigma_hat": [
+        1,
+        1,
+        1
+      ]
+    },
+    "rank2_frustrated": {
+      "delta_frust": 0.082587472572,
+      "delta_inv": 0.077477,
+      "sigma_hat": [
+        1,
+        -1,
+        -1
+      ]
+    }
+  },
+  "regimes": [
+    {
+      "scenario": "I. Coherent SANS (Fe/Cr/Ni)",
+      "key": "coh_sans",
+      "R_abs_exc_mean": 0.9807763832435921,
+      "delta_inv_mean": 0.0,
+      "delta_inv_std": 0.0,
+      "delta_frust_mean": 8.392497208503151e-17,
+      "delta_frust_std": 1.5539885205834494e-16,
+      "blind_sign_acc": "8/8"
+    },
+    {
+      "scenario": "IIa. Signed SANS (Ni/Fe/Ti)",
+      "key": "inv_sans",
+      "R_abs_exc_mean": 0.9737842239652332,
+      "delta_inv_mean": 0.08190465242095994,
+      "delta_inv_std": 0.002288765555819873,
+      "delta_frust_mean": 1.049062151062894e-16,
+      "delta_frust_std": 1.9936124322774908e-16,
+      "blind_sign_acc": "8/8"
+    },
+    {
+      "scenario": "IIb. Null-Matrix (Al/Ti/Ni)",
+      "key": "null_mat",
+      "R_abs_exc_mean": 0.5056616876060105,
+      "delta_inv_mean": 0.045516150499327154,
+      "delta_inv_std": 0.008266000836844029,
+      "delta_frust_mean": 8.372325850721537e-05,
+      "delta_frust_std": 0.00015724537667147678,
+      "blind_sign_acc": "8/8"
+    },
+    {
+      "scenario": "IIIa. Rank-2 Multi-Phase Conflict",
+      "key": "rank2_mp",
+      "R_abs_exc_mean": 0.0,
+      "delta_inv_mean": 0.03936215663293932,
+      "delta_inv_std": 0.010513915707275195,
+      "delta_frust_mean": 0.028046211024597856,
+      "delta_frust_std": 0.010512127847248792,
+      "blind_sign_acc": "N/A"
+    },
+    {
+      "scenario": "IIIb. Misregistered Multi-Sensor",
+      "key": "misreg",
+      "R_abs_exc_mean": 0.0,
+      "delta_inv_mean": 0.0,
+      "delta_inv_std": 0.0,
+      "delta_frust_mean": 5.24531075531447e-17,
+      "delta_frust_std": 9.968062161387454e-17,
+      "blind_sign_acc": "N/A"
+    },
+    {
+      "scenario": "IV. 2D IAAFT Null Surrogate",
+      "key": "iaaft",
+      "R_abs_exc_mean": 0.21140437532135906,
+      "delta_inv_mean": 0.0023914197783155644,
+      "delta_inv_std": 0.005032542442158897,
+      "delta_frust_mean": 0.0004242832032300663,
+      "delta_frust_std": 0.001200054120590018,
+      "blind_sign_acc": "N/A"
+    }
+  ],
+  "trial0_fusion": {
+    "inv_sans": {
+      "sigma_hat_guinier": [
+        1,
+        1,
+        -1
+      ],
+      "guinier_delta_frust": 0.0,
+      "guinier_delta_inv": 0.08224598638956364,
+      "naive_lowk_corr": 0.9992819668047683,
+      "sign_lowk_corr": 0.9993790069925491,
+      "opt_lowk_corr": 0.9995657791880238,
+      "naive_lowk_power_ratio": 0.49027147619182,
+      "sign_lowk_power_ratio": 0.810596904114627,
+      "opt_lowk_power_ratio": 1.2293192476468517,
+      "flagged_frustrated_shells": 0
+    },
+    "null_mat": {
+      "sigma_hat_guinier": [
+        1,
+        -1,
+        1
+      ],
+      "guinier_delta_frust": 0.0,
+      "guinier_delta_inv": 0.049009607389070946,
+      "naive_lowk_corr": 0.9990061537898732,
+      "sign_lowk_corr": 0.9995913177492729,
+      "opt_lowk_corr": 0.9997832407830645,
+      "naive_lowk_power_ratio": 0.3267318572976245,
+      "sign_lowk_power_ratio": 0.6103897731336916,
+      "opt_lowk_power_ratio": 1.6345697239208585,
+      "flagged_frustrated_shells": 0
+    },
+    "rank2_mp": {
+      "sigma_hat_guinier": [
+        1,
+        1,
+        1
+      ],
+      "guinier_delta_frust": 0.03776132084295499,
+      "guinier_delta_inv": 0.03465025847998824,
+      "naive_lowk_corr": 0.3847531978655806,
+      "sign_lowk_corr": 0.3847531978655806,
+      "opt_lowk_corr": 0.9794269418117099,
+      "naive_lowk_power_ratio": 0.009762122088514716,
+      "sign_lowk_power_ratio": 0.009762122088514716,
+      "opt_lowk_power_ratio": 0.8132448573170455,
+      "flagged_frustrated_shells": 2
+    },
+    "iaaft": {
+      "sigma_hat_guinier": [
+        1,
+        1,
+        1
+      ],
+      "guinier_delta_frust": 0.0,
+      "guinier_delta_inv": 0.0,
+      "naive_lowk_corr": 0.3087959884807173,
+      "sign_lowk_corr": 0.3087959884807173,
+      "opt_lowk_corr": 0.3002902632380676,
+      "naive_lowk_power_ratio": 0.832463518459894,
+      "sign_lowk_power_ratio": 0.832463518459894,
+      "opt_lowk_power_ratio": 0.8511985681965067,
+      "flagged_frustrated_shells": 0
+    }
+  }
+}

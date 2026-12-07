@@ -1,0 +1,38 @@
+name: Deterministic Verification Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run theorem, benchmark, and frontier signed-balance suites
+        run: |
+          python3 scripts/generate_paper_assets.py
+          python3 scripts/frontier_signed_consensus.py
+      - name: Assert exact theorem invariants
+        run: |
+          python3 - <<'EOF'
+          import json
+          th = json.load(open("paper_assets/theorem_verification.json"))
+          assert all(abs(r["rho_null"] - (r["m"] - 1)) < 1e-11 for r in th)
+          fr = json.load(open("paper_assets/frontier_summary.json"))
+          assert abs(fr["algebraic_witness"]["rank1_sans"]["delta_frust"]) < 1e-11
+          assert fr["algebraic_witness"]["rank1_sans"]["sigma_hat"] == [1, 1, -1]
+          assert fr["algebraic_witness"]["rank2_frustrated"]["delta_frust"] > 0.08
+          reg = {r["key"]: r for r in fr["regimes"]}
+          assert reg["inv_sans"]["blind_sign_acc"] == "8/8"
+          assert reg["null_mat"]["blind_sign_acc"] == "8/8"
+          assert reg["rank2_mp"]["delta_frust_mean"] > 0.02
+          print("ALL THEOREM & FRONTIER INVARIANTS VERIFIED.")
+          EOF

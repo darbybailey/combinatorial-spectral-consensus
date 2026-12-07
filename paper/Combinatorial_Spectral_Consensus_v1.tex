@@ -1,0 +1,242 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{caption}
+\usepackage{float}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!70!black,
+  urlcolor=blue!70!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Phase-Aware Combinatorial Spectral Consensus on Punctured Hypercubes and Cross-Polytope Parseval Fusion}}
+
+\author{Darby Bailey McDonough\\
+\small ORCID: \href{https://orcid.org/0000-0003-4072-6191}{0000-0003-4072-6191}\\
+\small Release v1.0.0 (Zenodo Archival Artifact)}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Averaging multiple co-registered spatial or spectral fields acts as a scale-selective coherence filter: coherent low-wavenumber morphology is preserved while uncorrelated high-wavenumber fluctuations decay to the Parseval $1/m$ energy floor. However, evaluating multi-source consensus using magnitude-only spectral metrics suffers from severe null-control inflation---scoring Fourier phase-randomized and 2D Iterative Amplitude Adjusted Fourier Transform (IAAFT) surrogates above $75/100$---and remains blind to physical contrast inversion. We establish a \textbf{phase-aware combinatorial spectral consensus framework} over the punctured $m$-hypercube Hasse lattice $H_m = Q_m \setminus \{\emptyset\}$, sequential binary averaging trees, the barycentric simplex $\Delta_{m-1}$, and the signed $\ell_1$ cross-polytope $\diamond_{m-1}$. We prove five exact general-$m$ results: (1) under pairwise-uncorrelated equal-variance inputs, the null-weighted Hasse adjacency matrix has exact Perron--Frobenius spectral radius $\rho(A_{\mathrm{null}}) = m - 1$ with unique positive eigenvector $v_S = \sqrt{|S|}$; (2) sequential caterpillar averaging amplifies uncorrelated noise by $m(1 + 2^{3-2m})/3$ over uniform barycentric fusion ($1.125\times$ at $m=3$, $2.004\times$ at $m=6$, $3.333\times$ at $m=10$); (3) inverse-variance optimality and a sub-null interference criterion; (4) a \textbf{Signed Spectral Balance Decomposition} $(|W|, W_{\mathrm{signed}}, W_+)$ on $H_m$ whose Spectral Frustration Gap $\Delta_{\mathrm{frust}}$ vanishes identically for arbitrary rank-1 signed contrasts, blindly recovers unknown contrast polarities from the leading eigenvector of $W_{\mathrm{signed}}$, and unconditionally certifies multi-phase geometric conflict ($\operatorname{rank} \ge 2$) whenever $\Delta_{\mathrm{frust}} > 0$; and (5) a zero-training \textbf{Cross-Polytope Per-Band Parseval Fusion Operator}. In deterministic $256\times 256$ Monte Carlo benchmarks, the remediated metric widens coherent-versus-IAAFT separation from $18.22$ points ($93.83$ vs.\ $75.61$) to $85.39$ points ($88.88$ vs.\ $3.49$). On authentic NIST NCNR coherent neutron scattering length density ($\mathrm{SLD}_n$) contrasts (Fe, Cr, Ni, Al, and sign-inverting Ti, $b_{\mathrm{coh}} = -3.438\text{ fm}$), the signed Hasse operator achieves $8/8$ blind polarity recovery with zero frustration ($\Delta_{\mathrm{frust}} \le 0.0001$), cleanly isolates rank-2 multi-phase conflict ($\Delta_{\mathrm{frust}} = 0.0280$), and delivers $+65.5\%$ to $+86.5\%$ Guinier-band power recovery under blind sign alignment (and $2.51\times$ to $5.00\times$ power gain under per-shell matched filtering).
+\end{abstract}
+
+\section{Introduction}
+
+Multi-modal imaging and scattering diagnostics---including contrast-variation small-angle neutron scattering (CV-SANS)~\cite{mayumi2025cvsans,nist_ncnr_sld} and co-registered X-ray/neutron non-destructive testing (NDT)---routinely combine $m \ge 2$ fields that probe the same underlying microstructure under distinct physical contrast mechanisms. Two structural pathologies arise when comparing or fusing such fields without phase-aware graph diagnostics:
+\begin{enumerate}
+  \item \textbf{Magnitude-only null inflation:} Comparing radial power spectral densities (PSDs) alone via Jensen--Shannon divergence or log-spectral distance ignores Fourier phase alignment. Independent 2D IAAFT surrogates~\cite{schreiber1996improved} preserve both the exact amplitude spectrum and the exact pixel histogram, causing magnitude-only consensus pipelines to assign artificially high scores ($>75/100$) to completely uncorrelated fields.
+  \item \textbf{Contrast inversion vs.\ geometric conflict:} In neutron scattering and hybrid NDT, negative coherent scattering lengths (e.g., natural Ti, $b_{\mathrm{coh}} = -3.438\text{ fm}$~\cite{nist_ncnr_sld}) invert contrast polarity across an identical precipitate morphology. Positive-only correlation clipping $\max(0, \rho_{uv})$ treats benign single-phase contrast inversion identically to true multi-phase geometric conflict or spatial misregistration, discarding recoverable low-$k$ signal energy.
+\end{enumerate}
+
+In this work, we resolve both pathologies analytically using the combinatorial geometry of subset-averaging hierarchies on the punctured $m$-hypercube $H_m = Q_m \setminus \{\emptyset\}$ (contextualizing recent punctured-hypercube adjacency--degree algebras~\cite{lu2026punctured}) and Harary--Zaslavsky signed graph balance~\cite{harary1953notion,zaslavsky1982signed}. All proofs, figures, LaTeX tables, and deterministic verification scripts are archived in a single bit-exact Zenodo release.
+
+\section{Combinatorial Averaging Hierarchies and Exact General-\texorpdfstring{$m$}{m} Theorems}
+
+Let $x_1, \dots, x_m$ be zero-mean real fields on an $N \times N$ grid equipped with a smooth 2D Hann taper $W$ and inner product $\langle u, v \rangle_W = \sum W^2 (u - \bar{u})(v - \bar{v})$. For every non-empty subset $S \subseteq \{1, \dots, m\}$, define the subset average $\bar{x}_S = |S|^{-1} \sum_{i \in S} x_i$. These $2^m - 1$ averages index the vertices of the punctured $m$-hypercube Hasse cover graph $H_m = Q_m \setminus \{\emptyset\}$, which has $2^m - 1$ vertices and $m 2^{m-1} - m$ undirected covering edges $(S, S \cup \{i\})$.
+
+\begin{theorem}[Exact Punctured-Hypercube Null Spectral Radius]
+\label{thm:null_rho}
+Let $x_1, \dots, x_m$ be pairwise-orthogonal, equal-variance fields ($\langle x_i, x_j \rangle_W = \sigma^2 \delta_{ij}$) with identical radial power spectra. Then:
+\begin{enumerate}
+  \item Every covering edge $(S, S \cup \{i\}) \in E(H_m)$ has exact normalized correlation $\rho(S, S \cup \{i\}) = \sqrt{|S| / (|S| + 1)}$.
+  \item The resulting null-weighted adjacency matrix $A_{\mathrm{null}}$ on $H_m$ has exact Perron--Frobenius spectral radius
+  \begin{equation}
+    \rho(A_{\mathrm{null}}) = m - 1 \qquad (\forall m \ge 2),
+  \end{equation}
+  with unique (up to scaling) strictly positive Perron eigenvector $v_S = \sqrt{|S|}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $|S| = j$, orthogonality gives $\|\bar{x}_S\|_W^2 = \sigma^2 / j$ and $\langle \bar{x}_S, \bar{x}_{S \cup \{i\}} \rangle_W = \sigma^2 / (j + 1)$, yielding $\rho(S, S \cup \{i\}) = \sqrt{j / (j+1)}$. Let $v_S = \sqrt{|S|} > 0$. For any singleton ($j = 1$), $S$ has $0$ lower neighbors (since $\emptyset \notin V(H_m)$) and $m - 1$ upper neighbors of cardinality $2$, so
+\[
+  (A_{\mathrm{null}} v)_S = (m - 1)\sqrt{\frac{1}{2}}\sqrt{2} = (m - 1) v_S.
+\]
+For any $S$ with $2 \le j \le m$, $S$ has $j$ lower neighbors of size $j-1$ and $m-j$ upper neighbors of size $j+1$, giving
+\[
+  (A_{\mathrm{null}} v)_S = j\sqrt{\frac{j-1}{j}}\sqrt{j-1} + (m - j)\sqrt{\frac{j}{j+1}}\sqrt{j+1} = \bigl((j - 1) + (m - j)\bigr)\sqrt{j} = (m - 1) v_S.
+\]
+Because $H_m$ is connected for $m \ge 2$, $A_{\mathrm{null}}$ is nonnegative and irreducible. By the Perron--Frobenius theorem, the eigenvalue corresponding to a strictly positive eigenvector is necessarily the spectral radius $\rho(A_{\mathrm{null}}) = m - 1$.
+\end{proof}
+
+Because the unweighted spectral radius $\rho(H_m)$ satisfies $\rho(H_m) \sim m$ as $m \to \infty$, the uncalibrated null floor $(m-1)/\rho(H_m)$ climbs monotonically from $0.7071$ at $m=2$ and $0.7559$ at $m=3$ ($\rho(H_3)=\sqrt{7}$) to $0.9010$ at $m=10$ (leaving only $9.9\%$ uncalibrated headroom; Figure~\ref{fig:general_m}a and Table~\ref{tab:general_m}). Anchoring to this exact analytical floor is therefore mandatory before comparing consensus scores across $m$.
+
+\begin{theorem}[General-$m$ Caterpillar Sequential-Tree Variance Leakage]
+\label{thm:caterpillar}
+For $m \ge 2$ pairwise-uncorrelated equal-variance inputs, combining inputs sequentially via any caterpillar binary averaging tree $\mathrm{Seq}(\dots((x_1, x_2), x_3)\dots, x_m)$ yields simplex weights $(2^{-(m-1)}, 2^{-(m-1)}, 2^{-(m-2)}, \dots, 2^{-1}) \in \Delta_{m-1}$ with exact squared Euclidean norm
+\begin{equation}
+  \|w_{\mathrm{cat}}\|_2^2 = \frac{1 + 2^{3-2m}}{3}.
+\end{equation}
+Relative to uniform barycentric fusion ($\|w_{\mathrm{unif}}\|_2^2 = 1/m$), sequential averaging amplifies uncorrelated variance by $m(1 + 2^{3-2m})/3$ ($1.125\times$ at $m=3$, $2.004\times$ at $m=6$, and $3.333\times$ at $m=10$), while the number of distinct labeled rooted binary averaging trees grows as $(2m-3)!!$.
+\end{theorem}
+
+\begin{proof}
+Summing the geometric series directly yields
+\[
+  \|w_{\mathrm{cat}}\|_2^2 = 4^{-(m-1)} + \sum_{r=1}^{m-1} 4^{-r} = 4^{1-m} + \frac{\frac{1}{4} - 4^{-m}}{\frac{3}{4}} = \frac{1 + 2\cdot 4^{1-m}}{3} = \frac{1 + 2^{3-2m}}{3}. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Inverse-Variance Simplex Optimum and Sub-Null Interference Criterion]
+\label{thm:simplex_opt}
+Let $x_j = \mu + \eta_j$ on wavenumber band $B$ with $\langle \mu, \eta_j \rangle = 0$ and pairwise-orthogonal fluctuations $\|\eta_j\|^2 = \sigma_j^2$. Over the barycentric simplex $\Delta_{m-1} = \{w \ge 0 : \sum_j w_j = 1\}$, output noise energy $\sum_j w_j^2 \sigma_j^2$ is uniquely minimized at $w_j^* = \sigma_j^{-2} / \sum_i \sigma_i^{-2}$. For arbitrary zero-mean equal-variance fields, uniform-average band coherence $\Gamma(\bar{x}) = \|\bar{x}\|_B^2 / (\frac{1}{m}\sum_j \|x_j\|_B^2)$ drops strictly below the incoherent floor $1/m$ if and only if $\sum_{i \neq j} \operatorname{Re}\langle x_i, x_j \rangle_B < 0$.
+\end{theorem}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_assets/fig1_general_m_scaling.pdf}
+  \caption{Exact general-$m$ scaling verified to machine precision ($<10^{-11}$) across $m=2,\dots,10$: (a) punctured-hypercube null floor $(m-1)/\rho(H_m)$ climbing toward $1$; (b) caterpillar sequential-tree variance penalty $m(1+2^{3-2m})/3$ relative to uniform barycentric fusion.}
+  \label{fig:general_m}
+\end{figure}
+
+\input{../paper_assets/table_theorems.tex}
+
+\section{Remediated Phase-Aware Consensus Score and Null-Control Audit}
+
+On each covering edge $(u,v) \in E(H_m)$, let $w_{\mathrm{mag}}(u,v) = \exp(-\sqrt{\mathrm{JSD}_2(p_u \| p_v)})$ denote radial-PSD similarity and $\rho_{uv}$ denote Hann-windowed normalized spatial correlation. Defining positive phase-aware edge weights $w_{\mathrm{coh}}(u,v) = \max(0, \rho_{uv}) w_{\mathrm{mag}}(u,v)$ and $R_{\mathrm{PF,coh}} = \rho(A_{\mathrm{coh}})/\rho(H_m)$, we anchor both graph coupling and global Parseval energy coherence $\Gamma_{\mathrm{tot}}$ to their exact analytical floors:
+\begin{equation}
+  R_{\mathrm{PF,coh}}^{\mathrm{exc}} = \max\!\left(0,\, \frac{R_{\mathrm{PF,coh}} - (m-1)/\rho(H_m)}{1 - (m-1)/\rho(H_m)}\right), \qquad
+  \Gamma_{\mathrm{exc}} = \max\!\left(0,\, \frac{\Gamma_{\mathrm{tot}} - 1/m}{1 - 1/m}\right).
+\end{equation}
+The remediated consensus score gates shape-aligned log-spectral fidelity $S_{\mathrm{FID,shape}}$ and power-law linearity $R_{\mathrm{pow}}^2$ by excess coherence:
+\begin{equation}
+  S_{\mathrm{rem}} = 100 \cdot \Gamma_{\mathrm{exc}} \cdot \left(R_{\mathrm{PF,coh}}^{\mathrm{exc}} \cdot S_{\mathrm{FID,shape}} \cdot R_{\mathrm{pow}}^2\right)^{1/3} \in [0, 100].
+\end{equation}
+
+In our paired $256\times 256$ Monte Carlo audit (8 trials per scenario, fixed seed \texttt{20261207}; Figure~\ref{fig:scoreboard} and Table~\ref{tab:scoreboard}), the original magnitude-only metric separates Coherent $3\times$ phantoms from 2D IAAFT surrogates by only $18.22$ points ($93.83$ vs.\ $75.61$). The remediated metric widens this gap to \textbf{$85.39$ points} ($88.88 \pm 0.35$ vs.\ $3.49 \pm 6.92$), collapsing FT phase-randomized ($5.41 \pm 9.80$), 2D IAAFT ($3.49 \pm 6.92$), and isotropic 2D fBm GRF ($2.68 \pm 6.28$) nulls near zero. Note that the right-skewed finite-sample standard deviations on near-zero nulls arise directly from zero-clipping $\max(0, \cdot)$ across 8 trials, where most trials evaluate to exactly $0.00$ alongside occasional small positive fluctuations.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\linewidth]{../paper_assets/fig2_remediated_scoreboard.pdf}
+  \caption{Paired $256\times 256$ Monte Carlo audit comparing the original magnitude-only score against the remediated phase-aware, chance-corrected score across coherent, misregistered, signed NIST SANS, and modern null-control regimes.}
+  \label{fig:scoreboard}
+\end{figure}
+
+\input{../paper_assets/table_scoreboard.tex}
+
+\section{Frontier Extension: Signed Spectral Balance on \texorpdfstring{$H_m$}{Hm} and Cross-Polytope Fusion}
+
+While positive-clipped scoring $S_{\mathrm{rem}}$ eliminates null inflation, Table~\ref{tab:scoreboard} exposes a critical physical limitation: NIST SANS Signed SLD ($\text{Ni}+9.414, \text{Fe}+8.024, \text{Ti}-1.949$) drops to $18.58/100$ under positive clipping even though all three contrasts image the \emph{exact same} underlying precipitate geometry. To distinguish benign single-phase contrast inversion from genuine multi-phase geometric conflict, we replace positive clipping with a three-matrix signed spectral decomposition.
+
+For every covering edge $(S,T) \in E(H_m)$ (globally or on a radial wavenumber band $B$), define:
+\begin{align}
+  (W_{\mathrm{signed}})_{ST} &= \rho_{ST} w_{\mathrm{mag}}(S,T), \quad
+  |W|_{ST} = |\rho_{ST}| w_{\mathrm{mag}}(S,T), \nonumber \\
+  (W_+)_{ST} &= \max(0, \rho_{ST}) w_{\mathrm{mag}}(S,T),
+\end{align}
+with \textbf{Spectral Frustration Gap} $\Delta_{\mathrm{frust}}$ and \textbf{Polarity Inversion Gap} $\Delta_{\mathrm{inv}}$:
+\begin{equation}
+  \Delta_{\mathrm{frust}} := \frac{\lambda_{\max}(|W|) - \lambda_{\max}(W_{\mathrm{signed}})}{\rho(H_m)}, \qquad
+  \Delta_{\mathrm{inv}} := \frac{\lambda_{\max}(|W|) - \lambda_{\max}(W_+)}{\rho(H_m)}.
+\end{equation}
+
+\begin{theorem}[Signed Spectral Balance and Rank-$\ge 2$ Frustration Certificate on $H_m$]
+\label{thm:signed_balance}
+For every $m \ge 2$:
+\begin{enumerate}
+  \item \textbf{Bipartite Non-Negativity:} Since $H_m$ is bipartite (edges strictly connect odd- and even-cardinality subsets), the spectrum of $W_{\mathrm{signed}}$ is symmetric about zero, $\lambda_{\max}(W_{\mathrm{signed}}) = \rho(W_{\mathrm{signed}}) \ge 0$, and both $\Delta_{\mathrm{frust}} \ge 0$ and $\Delta_{\mathrm{inv}} \ge 0$ hold universally.
+  \item \textbf{Unconditional Rank-1 Contrast-Inversion Identity:} Suppose $x_i = c_i g$ ($c \in \mathbb{R}^m$, $g \neq 0$) shares a single morphology under arbitrary signed contrasts. Let $D_\sigma = \operatorname{diag}(\sigma_S)$ with $\sigma_S = +1$ if $\bar{c}_S \ge 0$ and $-1$ if $\bar{c}_S < 0$. Then $W_{\mathrm{signed}} = D_\sigma |W| D_\sigma$ identically---even when exact null-matrix subsets ($\bar{c}_S = 0$) occur---forcing $\Delta_{\mathrm{frust}} = 0$. Whenever $\bar{c}_S \neq 0$ for all $S \in V(H_m)$ (so $|W|$ is irreducible on $H_m$), $\Delta_{\mathrm{inv}} > 0$ iff opposite-sign contrasts exist, and the unique (up to global sign) leading eigenvector $u_{\max}$ of $W_{\mathrm{signed}}$ satisfies $\operatorname{sgn}((u_{\max})_S) = \pm \operatorname{sgn}(\bar{c}_S)$ for every $S \in V(H_m)$, blindly recovering all singleton polarities $\operatorname{sgn}(c_1), \dots, \operatorname{sgn}(c_m)$.
+  \item \textbf{Algebraic Certificate of Multi-Phase Conflict:} Whenever $\Delta_{\mathrm{frust}} > 0$, the signed Hasse graph contains a negative-product cycle, unconditionally certifying $\operatorname{rank}\{x_1, \dots, x_m\} \ge 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Partitioning $V(H_m)$ by $|S| \bmod 2$ puts $W_{\mathrm{signed}}$ in block off-diagonal form, ensuring spectral symmetry about $0$. For any unit vector $u$, $u^T W_{\mathrm{signed}} u \le |u|^T |W| |u| \le \lambda_{\max}(|W|)$, and $0 \le W_+ \le |W|$ gives $\lambda_{\max}(W_+) \le \lambda_{\max}(|W|)$ by Perron--Frobenius monotonicity, proving Part~1. For $x_i = c_i g$, whenever $\bar{c}_S \bar{c}_T \neq 0$ we have $\rho_{ST} = \sigma_S \sigma_T$, while if either vanishes $\rho_{ST} = 0 = |\rho_{ST}|$; hence $W_{\mathrm{signed}} = D_\sigma |W| D_\sigma$ unconditionally and $\Delta_{\mathrm{frust}} = 0$. If $\bar{c}_S \neq 0$ for all $S$, irreducibility of $|W|$ on connected $H_m$ implies a simple Perron eigenvalue with strictly positive eigenvector $v > 0$, so $u_{\max} = D_\sigma v$ uniquely recovers all signs $\sigma_S$, and strict Perron--Frobenius monotonicity forces $\Delta_{\mathrm{inv}} > 0$ iff at least one edge is negative, i.e., iff $\sigma$ is non-constant. Part~3 follows as the contrapositive via Harary--Zaslavsky switching equivalence~\cite{harary1953notion,zaslavsky1982signed}.
+\end{proof}
+
+\begin{theorem}[Cross-Polytope Per-Band Parseval Fusion Operator]
+\label{thm:cross_polytope}
+On radial shell $B_k$, let $F_i(q) = c_i(k) G(q) + N_i(q)$ with orthogonal noise $\mathbb{E}|N_i(q)|^2 = \nu_i^2(k)$ and real shell covariance $\Sigma_{ij}(k) = |B_k|^{-1} \sum_{q \in B_k} \operatorname{Re}(F_i(q)\overline{F_j(q)})$. Lifting weights from $\Delta_{m-1}$ to the signed $\ell_1$ cross-polytope $\diamond_{m-1} = \{w \in \mathbb{R}^m : \sum |w_i| = 1\}$ on non-frustrated shells ($\Delta_{\mathrm{frust}}(k) \approx 0$) yields:
+\begin{enumerate}
+  \item \textbf{Blind Polarity-Aligned Average:} $w_{\mathrm{sign}}(k) = \frac{1}{m}\hat{\sigma}(k) \in \diamond_{m-1}$ using $\hat{\sigma}_i = \operatorname{sgn}((u_{\max})_{\{i\}})$, eliminating destructive phase cancellation without prior contrast calibration.
+  \item \textbf{Matched-Filter Cross-Polytope Optimum:} $w^*(k) \propto \operatorname{diag}(\nu_1^{-2}(k), \dots, \nu_m^{-2}(k)) c(k)$ (estimated directly by the $\ell_1$-normalized principal eigenvector of $\Sigma(k)$ under equal noise), saturating the Cauchy--Schwarz shell SNR bound $P_G(k)\sum_i c_i^2(k)/\nu_i^2(k)$.
+\end{enumerate}
+\end{theorem}
+
+\section{Physical Validation on NIST NCNR Signed Neutron Contrasts}
+
+In multi-contrast SANS of aerospace alloys, nuclear physics enters exclusively via isotope-specific bound coherent scattering lengths $b_{\mathrm{coh}}$~\cite{nist_ncnr_sld}, not femtometer nuclear charge radii. Natural Ti carries $b_{\mathrm{coh}} = -3.438\text{ fm}$ ($\mathrm{SLD}_n = -1.949 \times 10^{-6}\,\mathring{\mathrm{A}}^{-2}$), producing a null-matrix alloy at $75.0\text{ at\% Ti} / 25.0\text{ at\% Ni}$ and an $82.7\times$ relative SANS-over-SAXS contrast boost for Fe--Cr precipitates.
+
+\subsection{Scale Separation of Ti Contrast Inversion}
+Across 20 Monte Carlo trials on 4-element NIST $b_{\mathrm{coh}}$ fields (Fe $+9.45$, Cr $+3.635$, Ni $+10.30$, Ti $-3.438\text{ fm}$), Figure~\ref{fig:nist_sans} and Table~\ref{tab:nist_sans} confirm that same-sign pairs exhibit strong positive Guinier-band coherence ($+0.618$ to $+0.794$) whereas Ti pairs invert cleanly to negative values ($-0.515$ to $-0.620$), while Porod high-$k$ noise remains at the incoherent zero floor.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_assets/fig3_nist_sans_contrast.pdf}
+  \caption{Four-element NIST NCNR $b_{\mathrm{coh}}$ cross-spectral study: (a) Guinier-band ($k \in [1,8]$) signed coherence matrix capturing negative Ti contrast inversion; (b) clean scale separation between Guinier macro-morphology and Porod high-$k$ noise.}
+  \label{fig:nist_sans}
+\end{figure}
+
+\input{../paper_assets/table_nist_sans.tex}
+
+\subsection{Exact Algebraic Verification and 4-Regime Signed Hasse Phase Diagram}
+Direct verification of Theorem~\ref{thm:signed_balance} on $\mathbb{R}^2$ vectors confirms:
+\begin{itemize}
+  \item \textbf{Rank-1 NIST SANS $(\mathrm{Ni}, \mathrm{Fe}, \mathrm{Ti}) = (+9.414, +8.024, -1.949)$:} $\Delta_{\mathrm{frust}} = 0.0$ (to $10^{-12}$), $\Delta_{\mathrm{inv}} = 0.0875$, exact blind sign recovery $[+1, +1, -1]$.
+  \item \textbf{Exact Null-Matrix Disconnect $(+1, -1, +1)$:} Subsets $\{1,2\}$ and $\{2,3\}$ vanish identically, isolating vertex $\{2\}$ from the positive connected component $\{1\}-\{1,3\}-\{3\}-\{1,2,3\}$ ($\Delta_{\mathrm{frust}} = 0.0$, $\Delta_{\mathrm{inv}} = 0.0$, recovered signs $[+1, +1, +1]$). This concretely verifies why Theorem~\ref{thm:signed_balance} Part~2 requires $\bar{c}_S \neq 0$ for blind polarity recovery.
+  \item \textbf{Rank-2 Frustrated Conflict $(1,0), (-0.6, 0.8), (-0.6, -0.8)$:} The 4-cycle $\{2\}-\{1,2\}-\{1,2,3\}-\{2,3\}-\{2\}$ carries a strictly negative sign product, yielding $\Delta_{\mathrm{frust}} = 0.0826 > 0$.
+\end{itemize}
+
+On $256\times 256$ noisy fields in the Guinier band (Figure~\ref{fig:phase_diagram} and Table~\ref{tab:frontier_regimes}), the signed Hasse triple separates all physical regimes cleanly:
+\begin{enumerate}
+  \item \textbf{Balanced Contrast Inversion (IIa, IIb):} Both NIST SANS ($\mathrm{Ni}/\mathrm{Fe}/\mathrm{Ti}$) and physical Null-Matrix ($\mathrm{Al}/\mathrm{Ti}/\mathrm{Ni}$, where $\bar{c}_{\{\mathrm{Al,Ti}\}} = +0.0645 \neq 0$ keeps $H_3$ connected) achieve \textbf{$8/8$ blind polarity recovery} with $\Delta_{\mathrm{frust}} \le 0.0001$ and strictly positive $\Delta_{\mathrm{inv}}$ ($0.0819$ and $0.0455$).
+  \item \textbf{Rank-2 Multi-Phase Conflict (IIIa) vs.\ Symmetric Misregistration (IIIb):} Non-collinear two-phase geometry trips $\Delta_{\mathrm{frust}} = 0.0280 > 0.015$, whereas symmetric spatial offset of two negatively scaled sensors preserves structural balance ($\Delta_{\mathrm{frust}} = 0.0000$) while collapsing shared Guinier overlap to decoherence ($R_{\mathrm{PF},|W|}^{\mathrm{exc}} = 0.0000$).
+  \item \textbf{Cross-Polytope Power Recovery (Figure~\ref{fig:cross_polytope}):} Evaluating the \emph{Guinier Output-to-Mean-Input Power Ratio} $\|F_{\mathrm{out}}\|_B^2 / (\frac{1}{m}\sum_i \|F_i\|_B^2)$ (which is bounded by $1$ for uniform $|w_i|=1/m$ and can exceed $1$ when non-uniform weights concentrate on higher-contrast channels), blind sign alignment boosts $\mathrm{Ni}/\mathrm{Fe}/\mathrm{Ti}$ from $0.490$ to $0.811$ ($+65.5\%$) and $\mathrm{Al}/\mathrm{Ti}/\mathrm{Ni}$ from $0.327$ to $0.610$ ($+86.5\%$). Per-shell matched filtering further boosts power recovery to $1.229$ ($2.51\times$ naive) and $1.635$ ($5.00\times$ naive), respectively.
+\end{enumerate}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.88\linewidth]{../paper_assets/fig5_signed_frustration_phase_diagram.pdf}
+  \caption{Signed Hasse spectral phase diagram in the Guinier band ($k \in [1,8]$): balanced contrast inversion ($\mathrm{Ni}/\mathrm{Fe}/\mathrm{Ti}$, $\mathrm{Al}/\mathrm{Ti}/\mathrm{Ni}$) moves horizontally along $\Delta_{\mathrm{frust}} \approx 0$ with $\Delta_{\mathrm{inv}} > 0$, cleanly separated from Rank-2 multi-phase conflict ($\Delta_{\mathrm{frust}} = 0.0280$).}
+  \label{fig:phase_diagram}
+\end{figure}
+
+\input{../paper_assets/table_frontier_regimes.tex}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{../paper_assets/fig6_cross_polytope_fusion_recovery.pdf}
+  \caption{(a) Cross-polytope Guinier output-to-mean-input power recovery on NIST SANS ($\mathrm{Ni}/\mathrm{Fe}/\mathrm{Ti}$) and Null-Matrix ($\mathrm{Al}/\mathrm{Ti}/\mathrm{Ni}$) triplets; (b) scale-resolved shell frustration $\Delta_{\mathrm{frust}}(k)$ isolating rank-2 geometric conflict in low-$k$ shells.}
+  \label{fig:cross_polytope}
+\end{figure}
+
+\subsection{Heterogeneous-Noise Simplex Landscape}
+On coherent same-sign triplets with heterogeneous surface roughness ($\sigma = 0.25, 0.70, 0.35$), a 28-node barycentric 2-simplex sweep (Figure~\ref{fig:simplex}) confirms Theorem~\ref{thm:simplex_opt} and multifractal superposition behavior~\cite{radons1996superpositions}: non-uniform simplex weighting improves shape-aligned log-spectral fidelity from $0.8362$ at the uniform centroid $(1/3, 1/3, 1/3)$ to $0.9099$ at the simplex optimum.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.66\linewidth]{../paper_assets/fig4_simplex_landscape.pdf}
+  \caption{28-node barycentric 2-simplex sweep of shape-aligned log-spectral fidelity $S_{\mathrm{FID,shape}}(w)$ across a heterogeneous-roughness triplet, illustrating the gain over uniform barycentric averaging.}
+  \label{fig:simplex}
+\end{figure}
+
+\section{Scope Boundaries, Reproducibility, and AI-Usage Disclosure}
+
+\begin{itemize}
+  \item \textbf{Dimensionless Radial-Envelope Test Phantoms (2D vs.\ 3D Disclosure):} Smooth Woods--Saxon envelopes modulated by 2D fBm (parameterized with updated $^{208}\mathrm{Pb}$ 2pF constants~\cite{sun2025lead208,iaea2025radii,li2021adndt,ma2024multifractal}) are used solely as dimensionless test phantoms in Section~3. Readers should note that 2D equatorial-slice FFTs compute cylindrical Hankel $J_0$ transforms whose first diffraction zeros lie $11.9\%$--$14.2\%$ below physical 3D spherical $j_0$ nuclear charge form factors; femtometer charge radii are \emph{not} descriptors of solid-state alloy microstructure.
+  \item \textbf{Non-Cryptographic Scope:} Convex and signed spectral averaging are non-invertible, structure-preserving contractions over public parameters and do not constitute cryptographic primitives or entropy sources.
+  \item \textbf{Bit-Exact Reproducibility:} Running \texttt{python3 scripts/generate\_paper\_assets.py} followed by \texttt{python3 scripts/frontier\_signed\_consensus.py} regenerates all JSON/CSV logs, LaTeX tables, and Figures~1--6 identically (verified against \texttt{paper\_assets/SHA256SUMS.txt}).
+  \item \textbf{AI-Usage Disclosure:} Large language models (Gemini and Grok) assisted with literature auditing, algebraic verification, Python/LaTeX drafting, and deterministic test execution. All theorems, proofs, code, numerical outputs, and scope boundaries were independently reviewed and approved by the human author prior to Zenodo archival.
+\end{itemize}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
