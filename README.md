@@ -1,5 +1,9 @@
 # Phase-Aware Combinatorial Spectral Consensus on Punctured Hypercubes & Cross-Polytope Parseval Fusion
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24948727.svg)](https://doi.org/10.5281/zenodo.24948727)
+
+**Zenodo:** version DOI [10.5281/zenodo.24948727](https://doi.org/10.5281/zenodo.24948727) · concept DOI [10.5281/zenodo.24948726](https://doi.org/10.5281/zenodo.24948726)
+
 **Author:** Darby Bailey McDonough ([ORCID: 0000-0003-4072-6191](https://orcid.org/0000-0003-4072-6191))  
 **Release:** `v1.0.0` (2026-12-07) | **License:** MIT
 
