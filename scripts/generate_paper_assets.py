@@ -505,9 +505,9 @@ def plot_fig3_nist_sans(sans_res, out_dir: Path):
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.8, 3.8), gridspec_kw={"width_ratios": [1.05, 1.15]})
 
     mat = W_low.copy()
-    np.fill_diagonal(mat, np.nan)
+    np.fill_diagonal(mat, 0.0)
     vmax = max(0.25, float(np.nanmax(np.abs(mat))))
-    im = ax1.imshow(mat, cmap="RdBu_r", vmin=-vmax, vmax=vmax)
+    im = ax1.imshow(mat, cmap="RdBu_r", vmin=-vmax, vmax=vmax, interpolation="nearest")
     ax1.set_xticks(range(4)); ax1.set_yticks(range(4))
     tick_lbls = [f"{e}\n({b:+.2f} fm)" for e, b in zip(els, b_vals)]
     ax1.set_xticklabels(tick_lbls, fontsize=8)
